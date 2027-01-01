@@ -158,3 +158,41 @@ body.dark .toast {
   background: #f8fafc;
   color: #0f172a;
 }
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(15, 23, 42, 0.02);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.link-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(15, 118, 110, 0.08);
+}
+
+body.dark .link-item {
+  border-color: rgba(248, 250, 252, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body.dark .link-item:hover {
+  border-color: var(--accent);
+  background: rgba(20, 184, 166, 0.14);
+}
