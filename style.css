@@ -1,26 +1,79 @@
+:root {
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f3f4f6;
+  padding: 20px;
+  font-family: system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   display: grid;
   place-items: center;
   min-height: 100vh;
 }
 
 .kartu {
-  background: white;
-  padding: 32px;
-  border-radius: 16px;
+  width: 100%;
   max-width: 420px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  background: var(--card);
+  padding: 32px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(15, 118, 110, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+h1 {
+  margin: 12px 0 8px;
+  font-size: 28px;
+}
+
+.bio {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .tombol {
   display: inline-block;
-  margin-top: 16px;
-  padding: 10px 18px;
-  background: #111827;
-  color: white;
+  margin-top: 20px;
+  padding: 11px 20px;
+  background: var(--accent);
+  color: #ffffff;
   text-decoration: none;
-  border-radius: 8px;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.tombol:hover {
+  background: var(--accent-hover);
 }
