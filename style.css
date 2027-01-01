@@ -130,3 +130,26 @@ h1 {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+.kartu .aksi {
+  display: flex !important;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.kartu .aksi .tombol,
+.kartu .aksi .tombol-sekunder {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 14px;
+  margin: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  box-sizing: border-box;
+  text-decoration: none;
+}
