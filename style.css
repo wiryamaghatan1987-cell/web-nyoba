@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.kartu {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.tombol {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: #111827;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
