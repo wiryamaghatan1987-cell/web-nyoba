@@ -136,3 +136,25 @@ h1 {
     flex-direction: column;
   }
 }
+body.dark {
+  --bg: #0b1220;
+  --card: #111827;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-hover: #0d9488;
+}
+
+body.dark .kartu {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+body.dark .badge {
+  background: rgba(20, 184, 166, 0.16);
+  color: #5eead4;
+}
+
+body.dark .toast {
+  background: #f8fafc;
+  color: #0f172a;
+}
