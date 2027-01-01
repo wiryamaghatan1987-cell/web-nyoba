@@ -33,12 +33,13 @@ body {
 }
 
 .avatar {
+  display: block;
   width: 96px;
   height: 96px;
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid var(--accent);
-  margin-bottom: 12px;
+  margin: 0 auto 12px;
 }
 
 .badge {
@@ -49,8 +50,8 @@ body {
   background: rgba(15, 118, 110, 0.12);
   padding: 4px 10px;
   border-radius: 999px;
+  margin-bottom: 8px;
 }
-
 h1 {
   margin: 12px 0 8px;
   font-size: 28px;
