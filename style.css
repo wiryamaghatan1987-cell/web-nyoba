@@ -68,37 +68,45 @@ h1 {
   display: flex;
   gap: 10px;
   justify-content: center;
-  flex-wrap: wrap;
+  align-items: stretch;
   margin-top: 20px;
 }
 
 .tombol {
-  display: inline-block;
-  margin-top: 0;
-  padding: 11px 20px;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
   background: var(--accent);
   color: #ffffff;
+  border: 1.5px solid var(--accent);
   text-decoration: none;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.2;
   border-radius: 10px;
-  transition: background 0.2s ease, transform 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .tombol:hover {
   background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .tombol-sekunder {
-  border: 1.5px solid var(--accent);
   background: transparent;
   color: var(--accent);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 15px;
+  border-color: var(--accent);
 }
 
 .tombol-sekunder:hover {
   background: rgba(15, 118, 110, 0.1);
+  border-color: var(--accent);
 }
 
 .toast {
