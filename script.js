@@ -1,52 +1,39 @@
-const tombolSalin = document.getElementById("salin-link");
-const tombolTema = document.getElementById("toggle-tema");
+const toggleTema = document.getElementById("toggle-tema");
+const salinLink = document.getElementById("salin-link");
 const toast = document.getElementById("toast");
-const KEY_TEMA = "tema-profil-wirya";
-let timerToast;
+
+const temaTersimpan = localStorage.getItem("tema");
+if (temaTersimpan === "dark") {
+  document.body.classList.add("dark");
+}
 
 function tampilkanToast(pesan) {
+  if (!toast) return;
   toast.textContent = pesan;
   toast.classList.add("tampil");
-
-  clearTimeout(timerToast);
-  timerToast = setTimeout(() => {
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
     toast.classList.remove("tampil");
   }, 2200);
 }
 
-function terapkanTema(mode) {
-  const isGelap = mode === "dark";
-  document.body.classList.toggle("dark", isGelap);
-
-  if (tombolTema) {
-    tombolTema.textContent = isGelap ? "Mode Terang" : "Mode Gelap";
-    tombolTema.setAttribute("aria-pressed", String(isGelap));
-  }
-}
-
-// Muat tema yang tersimpan saat halaman dibuka
-const temaTersimpan = localStorage.getItem(KEY_TEMA) || "light";
-terapkanTema(temaTersimpan);
-
-if (tombolTema) {
-  tombolTema.addEventListener("click", () => {
-    const sedangGelap = document.body.classList.contains("dark");
-    const modeBaru = sedangGelap ? "light" : "dark";
-    localStorage.setItem(KEY_TEMA, modeBaru);
-    terapkanTema(modeBaru);
-    tampilkanToast(modeBaru === "dark" ? "Mode gelap aktif" : "Mode terang aktif");
+if (toggleTema) {
+  toggleTema.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    localStorage.setItem("tema", isDark ? "dark" : "light");
+    toggleTema.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+    tampilkanToast(isDark ? "Mode gelap aktif" : "Mode terang aktif");
   });
 }
 
-if (tombolSalin) {
-  tombolSalin.addEventListener("click", async () => {
-    const url = window.location.href;
-
+if (salinLink) {
+  salinLink.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(url);
-      tampilkanToast("Link website berhasil disalin!");
+      await navigator.clipboard.writeText(window.location.href);
+      tampilkanToast("Link berhasil disalin");
     } catch {
-      tampilkanToast("Gagal menyalin otomatis, coba salin manual.");
+      tampilkanToast("Gagal menyalin link");
     }
   });
 }
