@@ -5,6 +5,9 @@ const toast = document.getElementById("toast");
 const temaTersimpan = localStorage.getItem("tema");
 if (temaTersimpan === "dark") {
   document.body.classList.add("dark");
+  if (toggleTema) {
+    toggleTema.textContent = "Mode Terang";
+  }
 }
 
 function tampilkanToast(pesan) {
